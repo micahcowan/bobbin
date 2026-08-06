@@ -1,0 +1,8 @@
+Success exit: 0
+.-= !!! REPORT SUCCESS !!! =-.
+Cycles: <count>
+Failure exit: 3
+*** ERROR TRAP REACHED ***
+Cycles: <count>
+Limit exit: 3
+Cycles: <count>

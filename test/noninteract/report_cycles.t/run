@@ -1,0 +1,20 @@
+#!/bin/sh
+
+# Exact totals are intentionally not part of this test's contract, but a
+# whole-run count must be present and nonzero on each supported exit path.
+$BOBBIN --report-cycles --trap-success 300 < input >success.out 2>&1
+echo "Success exit: $?"
+sed -n \
+    -e '/REPORT SUCCESS/p' \
+    -e 's/^Cycles: [1-9][0-9]*$/Cycles: <count>/p' success.out
+
+$BOBBIN --report-cycles --trap-failure 300 < input >failure.out 2>&1
+echo "Failure exit: $?"
+sed -n \
+    -e '/ERROR TRAP REACHED/p' \
+    -e 's/^Cycles: [1-9][0-9]*$/Cycles: <count>/p' failure.out
+
+$BOBBIN --report-cycles --max-runtime 1 \
+    < "$TESTDIR/max_cycles.t/input" >limit.out 2>&1
+echo "Limit exit: $?"
+sed -n 's/^Cycles: [1-9][0-9]*$/Cycles: <count>/p' limit.out

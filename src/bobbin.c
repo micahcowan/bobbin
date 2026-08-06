@@ -7,6 +7,7 @@
 #include "bobbin-internal.h"
 
 #include <errno.h>
+#include <inttypes.h>
 #include <locale.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,9 +28,18 @@ word current_pc(void) {
 
 static void handle_io_opts(void);
 
+static void report_cycle_count(void)
+{
+    fprintf(stderr, "Cycles: %" PRIuMAX "\n", total_cycle_count);
+}
+
 void bobbin_run(void)
 {
     setlocale(LC_ALL, "");
+
+    if (cfg.report_cycles) {
+        atexit(report_cycle_count);
+    }
 
     signals_init();
     machine_init();
