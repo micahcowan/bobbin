@@ -511,9 +511,10 @@ Unlike the other two `--trap-*` options, this does not cause **bobbin** to exit;
 Report the total number of emulated CPU cycles when Bobbin exits.
 
 The count is written to standard error as `Total cycles: N`, where *N* is a
-decimal integer. It includes all CPU cycles executed during the emulation run,
-including complete display frames. This option is intended for automated
-benchmarking and does not change Bobbin's exit status.
+decimal integer. The reported total includes the CPU reset sequence and every
+CPU cycle executed afterward. Frame boundaries do not reset the total. This
+option is intended for automated benchmarking and does not change Bobbin's
+exit status.
 
 ##### --report-total-cycles-at *arg*
 
