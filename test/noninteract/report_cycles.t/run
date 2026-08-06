@@ -1,7 +1,7 @@
 #!/bin/sh
 
-# Exact totals are intentionally not part of this test's contract, but a
-# whole-run count must be present and nonzero on each supported exit path.
+# This test does not compare the reported cycle count with a specific number.
+# Each supported exit path must report a cycle count greater than zero.
 $BOBBIN --report-total-cycles --trap-success 300 < input >success.out 2>&1
 echo "Success exit: $?"
 sed -n \
