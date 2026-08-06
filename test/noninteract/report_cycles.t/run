@@ -47,3 +47,6 @@ $BOBBIN --report-total-cycles-at= </dev/null >/dev/null 2>&1
 echo "Empty marker exit: $?"
 $BOBBIN --report-total-cycles-at='$' </dev/null >/dev/null 2>&1
 echo "Dollar-only marker exit: $?"
+
+$BOBBIN --help >help.out 2>&1
+sed -n '/^  --report-total-cycles-at ARG$/ { n; p; }' help.out

@@ -11,3 +11,4 @@ Total cycles at $0300: <count>
 Total cycles at $0400: <greater-count>
 Empty marker exit: 2
 Dollar-only marker exit: 2
+     Passively report total emulated CPU cycles whenever execution reaches a location (repeatable).

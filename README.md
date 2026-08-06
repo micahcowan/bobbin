@@ -517,8 +517,7 @@ benchmarking and does not change Bobbin's exit status.
 
 ##### --report-total-cycles-at *arg*
 
-Report the total number of emulated CPU cycles when execution reaches this
-location, without stopping execution.
+Passively report total emulated CPU cycles whenever execution reaches a location (repeatable).
 
 The *arg* must be a hexadecimal 16-bit value, optionally preceded by `$` or
 `0x`. The count is written to standard error as `Total cycles at $AAAA: N`
