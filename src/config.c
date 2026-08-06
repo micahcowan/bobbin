@@ -135,7 +135,7 @@ const OptInfo options[] = {
         &cfg.trap_success_on },
     { TRAP_PRINT_OPT_NAMES, T_WORD_ARG, &cfg.trap_print,
         &cfg.trap_print_on },
-    { REPORT_CYCLES_OPT_NAMES, T_BOOL, &cfg.report_cycles },
+    { REPORT_TOTAL_CYCLES_OPT_NAMES, T_BOOL, &cfg.report_total_cycles },
     { JUMP_TO_OPT_NAMES, T_FN_ARG, &jump_to_fn },
     { DELAY_UNTIL_PC_OPT_NAMES, T_FN_ARG, &delay_until },
     { WATCH_OPT_NAMES, T_BOOL, &cfg.watch },

@@ -30,14 +30,14 @@ static void handle_io_opts(void);
 
 static void report_cycle_count(void)
 {
-    fprintf(stderr, "Cycles: %" PRIuMAX "\n", total_cycle_count);
+    fprintf(stderr, "Total cycles: %" PRIuMAX "\n", total_cycle_count);
 }
 
 void bobbin_run(void)
 {
     setlocale(LC_ALL, "");
 
-    if (cfg.report_cycles) {
+    if (cfg.report_total_cycles) {
         atexit(report_cycle_count);
     }
 

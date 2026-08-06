@@ -133,7 +133,7 @@ struct Config {
     word            trap_failure;
     bool            trap_print_on;
     word            trap_print;
-    bool            report_cycles;
+    bool            report_total_cycles;
     unsigned long   max_frames;
     bool            bot_mode;
 
