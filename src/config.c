@@ -87,6 +87,8 @@ struct fnarg trace_to_fn = {do_trace_to};
 struct fnarg load_basic = {dlypc_load_basic};
 void do_breakpoint(const char *s);
 struct fnarg breakpoint = {do_breakpoint};
+void do_report_total_cycles_at(const char *s);
+struct fnarg report_total_cycles_at = {do_report_total_cycles_at};
 struct fnarg hdd = {smartport_add_image};
 // memory-loading
 struct fnarg load_fn = {dlypc_load};
@@ -135,6 +137,8 @@ const OptInfo options[] = {
         &cfg.trap_success_on },
     { TRAP_PRINT_OPT_NAMES, T_WORD_ARG, &cfg.trap_print,
         &cfg.trap_print_on },
+    { REPORT_TOTAL_CYCLES_OPT_NAMES, T_BOOL, &cfg.report_total_cycles },
+    { REPORT_TOTAL_CYCLES_AT_OPT_NAMES, T_FN_ARG, &report_total_cycles_at },
     { JUMP_TO_OPT_NAMES, T_FN_ARG, &jump_to_fn },
     { DELAY_UNTIL_PC_OPT_NAMES, T_FN_ARG, &delay_until },
     { WATCH_OPT_NAMES, T_BOOL, &cfg.watch },
@@ -172,7 +176,9 @@ void handle_numeric_arg(OptType type, const char *opt, void *argvar, const char 
     errno = 0;
     int base = type == T_ULONG_DEC_ARG? 10 : 16;
     unsigned long ul = strtoul(arg, &end, base);
-    if (*end != '\0') {
+    if (end == arg) {
+        DIE(2,"Could not parse numeric arg to --%s.\n", opt);
+    } else if (*end != '\0') {
         DIE(2,"Garbage at end of arg to --%s.\n", opt);
     } else if (errno == ERANGE || errno == EINVAL) {
         DIE(2,"Could not parse numeric arg to --%s.\n", opt);
@@ -435,6 +441,13 @@ void do_breakpoint(const char *arg)
         handle_numeric_arg(T_WORD_ARG, "breakpoint", &bploc, arg);
     }
     breakpoint_set(bploc);
+}
+
+void do_report_total_cycles_at(const char *arg)
+{
+    word loc;
+    handle_numeric_arg(T_WORD_ARG, "report-total-cycles-at", &loc, arg);
+    add_total_cycle_report(loc);
 }
 
 void dlypc_delay_until_s(const char *loc_s) {

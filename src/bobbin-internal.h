@@ -133,6 +133,7 @@ struct Config {
     word            trap_failure;
     bool            trap_print_on;
     word            trap_print;
+    bool            report_total_cycles;
     unsigned long   max_frames;
     bool            bot_mode;
 
@@ -494,6 +495,7 @@ extern void frame_timer_cancel(void (*fn)(void));
 /********** HOOKS **********/
 
 extern void hooks_init(void);
+extern void add_total_cycle_report(word loc);
 
 /********** INTERFACES **********/
 
@@ -627,10 +629,14 @@ extern word print_disasm(FILE *f, word pos, const Registers *regs);
 #define CYCLES_PER_FRAME    (CYCLES_PER_LINE * LINES_PER_FRAME)
 
 extern uintmax_t cycle_count;
+extern uintmax_t total_cycle_count;
 extern uintmax_t instr_count;
 extern uintmax_t frame_count;
 extern bool text_flash;
-static inline void cycle(void) { ++cycle_count; }
+static inline void cycle(void) {
+    ++cycle_count;
+    ++total_cycle_count;
+}
 extern volatile sig_atomic_t sigint_received;
 extern volatile sig_atomic_t sigwinch_received;
 extern volatile sig_atomic_t sigalrm_received;

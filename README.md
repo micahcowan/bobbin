@@ -506,6 +506,29 @@ Print the ASCII char in ACC and return, if execution reaches this location.
 
 Unlike the other two `--trap-*` options, this does not cause **bobbin** to exit; only to print a character. Only works in the `simple` interface.
 
+##### --report-total-cycles
+
+Report the total number of emulated CPU cycles when Bobbin exits.
+
+The count is written to standard error as `Total cycles: N`, where *N* is a
+decimal integer. The reported total includes the CPU reset sequence and every
+CPU cycle executed afterward. Frame boundaries do not reset the total. This
+option is intended for automated benchmarking and does not change Bobbin's
+exit status.
+
+##### --report-total-cycles-at *arg*
+
+Passively report total emulated CPU cycles whenever execution reaches a location (repeatable).
+
+The *arg* must be a hexadecimal 16-bit value, optionally preceded by `$` or
+`0x`. The count is written to standard error as `Total cycles at $AAAA: N`
+before the instruction at that address executes. This option may be specified
+more than once to profile multiple locations. It does not change CPU state or
+Bobbin's exit status. To prevent a location in a hot loop from flooding the
+output, Bobbin reports at most 1000 hits per configured location. On the next
+hit, it writes one suppression message and continues execution. Other
+configured locations continue to report independently.
+
 ##### --max-runtime *arg*
 
 Execution will terminate if emulated runtime exceeds this time in seconds.

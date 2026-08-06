@@ -14,6 +14,7 @@
 bool handler_registered = false;
 
 uintmax_t cycle_count = 0;
+uintmax_t total_cycle_count = 0;
 
 FILE *trfile = NULL;
 
