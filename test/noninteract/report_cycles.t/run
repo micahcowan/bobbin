@@ -27,10 +27,14 @@ awk '
         address = $4
         sub(/:$/, "", address)
         if (address == "$0300") first = $5
-        if (address == "$0400") second = $5
+        if (address == "$0400") {
+            second = $5
+            second_line = NR
+        }
     }
+    /REPORT SUCCESS/ { success_line = NR }
     END {
-        if (first > 0 && second > first) {
+        if (first > 0 && second > first && second_line < success_line) {
             print "Total cycles at $0300: <count>"
             print "Total cycles at $0400: <greater-count>"
         } else {
@@ -38,3 +42,8 @@ awk '
         }
     }
 ' markers.out
+
+$BOBBIN --report-total-cycles-at= </dev/null >/dev/null 2>&1
+echo "Empty marker exit: $?"
+$BOBBIN --report-total-cycles-at='$' </dev/null >/dev/null 2>&1
+echo "Dollar-only marker exit: $?"

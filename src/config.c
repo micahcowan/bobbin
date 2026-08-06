@@ -176,7 +176,9 @@ void handle_numeric_arg(OptType type, const char *opt, void *argvar, const char 
     errno = 0;
     int base = type == T_ULONG_DEC_ARG? 10 : 16;
     unsigned long ul = strtoul(arg, &end, base);
-    if (*end != '\0') {
+    if (end == arg) {
+        DIE(2,"Could not parse numeric arg to --%s.\n", opt);
+    } else if (*end != '\0') {
         DIE(2,"Garbage at end of arg to --%s.\n", opt);
     } else if (errno == ERANGE || errno == EINVAL) {
         DIE(2,"Could not parse numeric arg to --%s.\n", opt);
