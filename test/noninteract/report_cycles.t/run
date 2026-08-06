@@ -48,5 +48,24 @@ echo "Empty marker exit: $?"
 $BOBBIN --report-total-cycles-at='$' </dev/null >/dev/null 2>&1
 echo "Dollar-only marker exit: $?"
 
+printf 'CALL-151\n300: A2 04 A0 00 88 D0 FD CA D0 F8 4C 00 04\n300G\n' |
+    $BOBBIN --report-total-cycles-at 304 --report-total-cycles-at 30A \
+        --trap-success 400 >limited.out 2>&1
+echo "Limited marker exit: $?"
+awk '
+    /^Total cycles at \$0304: [0-9][0-9]*$/ { ++loop_reports }
+    /^Total cycles at \$030A: [0-9][0-9]*$/ { ++later_reports }
+    /^Total cycle reports at \$0304 suppressed after 1000 hits\.$/ { ++warnings }
+    /REPORT SUCCESS/ { ++successes }
+    END {
+        if (loop_reports == 1000 && later_reports == 1 &&
+            warnings == 1 && successes == 1) {
+            print "Cycle report limit: 1000, then later location reported"
+        } else {
+            exit 1
+        }
+    }
+' limited.out
+
 $BOBBIN --help >help.out 2>&1
 sed -n '/^  --report-total-cycles-at ARG$/ { n; p; }' help.out

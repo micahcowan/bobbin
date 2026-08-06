@@ -8,8 +8,12 @@
 
 #include <inttypes.h>
 
+#define TOTAL_CYCLE_REPORT_LIMIT 1000UL
+
 struct cycle_report {
     word loc;
+    unsigned long reports_emitted;
+    bool limit_reported;
     struct cycle_report *next;
 };
 
@@ -19,6 +23,8 @@ void add_total_cycle_report(word loc)
 {
     struct cycle_report *report = xalloc(sizeof *report);
     report->loc = loc;
+    report->reports_emitted = 0;
+    report->limit_reported = false;
     report->next = cycle_reports;
     cycle_reports = report;
 }
@@ -31,8 +37,17 @@ static void report_total_cycles_at_step(Event *e)
          report != NULL;
          report = report->next) {
         if (current_pc() == report->loc) {
-            fprintf(stderr, "Total cycles at $%04X: %" PRIuMAX "\n",
-                    (unsigned int)report->loc, total_cycle_count);
+            if (report->reports_emitted < TOTAL_CYCLE_REPORT_LIMIT) {
+                fprintf(stderr, "Total cycles at $%04X: %" PRIuMAX "\n",
+                        (unsigned int)report->loc, total_cycle_count);
+                ++report->reports_emitted;
+            } else if (!report->limit_reported) {
+                fprintf(stderr,
+                        "Total cycle reports at $%04X suppressed after %lu hits.\n",
+                        (unsigned int)report->loc,
+                        TOTAL_CYCLE_REPORT_LIMIT);
+                report->limit_reported = true;
+            }
         }
     }
 }

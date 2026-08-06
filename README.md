@@ -524,7 +524,10 @@ The *arg* must be a hexadecimal 16-bit value, optionally preceded by `$` or
 `0x`. The count is written to standard error as `Total cycles at $AAAA: N`
 before the instruction at that address executes. This option may be specified
 more than once to profile multiple locations. It does not change CPU state or
-Bobbin's exit status.
+Bobbin's exit status. To prevent a location in a hot loop from flooding the
+output, Bobbin reports at most 1000 hits per configured location. On the next
+hit, it writes one suppression message and continues execution. Other
+configured locations continue to report independently.
 
 ##### --max-runtime *arg*
 
