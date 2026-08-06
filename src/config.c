@@ -87,6 +87,8 @@ struct fnarg trace_to_fn = {do_trace_to};
 struct fnarg load_basic = {dlypc_load_basic};
 void do_breakpoint(const char *s);
 struct fnarg breakpoint = {do_breakpoint};
+void do_report_total_cycles_at(const char *s);
+struct fnarg report_total_cycles_at = {do_report_total_cycles_at};
 struct fnarg hdd = {smartport_add_image};
 // memory-loading
 struct fnarg load_fn = {dlypc_load};
@@ -136,6 +138,7 @@ const OptInfo options[] = {
     { TRAP_PRINT_OPT_NAMES, T_WORD_ARG, &cfg.trap_print,
         &cfg.trap_print_on },
     { REPORT_TOTAL_CYCLES_OPT_NAMES, T_BOOL, &cfg.report_total_cycles },
+    { REPORT_TOTAL_CYCLES_AT_OPT_NAMES, T_FN_ARG, &report_total_cycles_at },
     { JUMP_TO_OPT_NAMES, T_FN_ARG, &jump_to_fn },
     { DELAY_UNTIL_PC_OPT_NAMES, T_FN_ARG, &delay_until },
     { WATCH_OPT_NAMES, T_BOOL, &cfg.watch },
@@ -436,6 +439,13 @@ void do_breakpoint(const char *arg)
         handle_numeric_arg(T_WORD_ARG, "breakpoint", &bploc, arg);
     }
     breakpoint_set(bploc);
+}
+
+void do_report_total_cycles_at(const char *arg)
+{
+    word loc;
+    handle_numeric_arg(T_WORD_ARG, "report-total-cycles-at", &loc, arg);
+    add_total_cycle_report(loc);
 }
 
 void dlypc_delay_until_s(const char *loc_s) {

@@ -6,6 +6,37 @@
 
 #include "bobbin-internal.h"
 
+#include <inttypes.h>
+
+struct cycle_report {
+    word loc;
+    struct cycle_report *next;
+};
+
+static struct cycle_report *cycle_reports;
+
+void add_total_cycle_report(word loc)
+{
+    struct cycle_report *report = xalloc(sizeof *report);
+    report->loc = loc;
+    report->next = cycle_reports;
+    cycle_reports = report;
+}
+
+static void report_total_cycles_at_step(Event *e)
+{
+    if (e->type != EV_STEP) return;
+
+    for (struct cycle_report *report = cycle_reports;
+         report != NULL;
+         report = report->next) {
+        if (current_pc() == report->loc) {
+            fprintf(stderr, "Total cycles at $%04X: %" PRIuMAX "\n",
+                    (unsigned int)report->loc, total_cycle_count);
+        }
+    }
+}
+
 static void trap_step(Event *e)
 {
     if (e->type != EV_STEP) return;
@@ -115,5 +146,8 @@ void hooks_init(void)
 
     if (cfg.trap_failure_on || cfg.trap_success_on) {
         event_reghandler(trap_step);
+    }
+    if (cycle_reports != NULL) {
+        event_reghandler(report_total_cycles_at_step);
     }
 }

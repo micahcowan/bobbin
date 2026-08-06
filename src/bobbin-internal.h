@@ -495,6 +495,7 @@ extern void frame_timer_cancel(void (*fn)(void));
 /********** HOOKS **********/
 
 extern void hooks_init(void);
+extern void add_total_cycle_report(word loc);
 
 /********** INTERFACES **********/
 

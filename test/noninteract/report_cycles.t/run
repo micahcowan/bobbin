@@ -18,3 +18,23 @@ $BOBBIN --report-total-cycles --max-runtime 1 \
     < "$TESTDIR/max_cycles.t/input" >limit.out 2>&1
 echo "Limit exit: $?"
 sed -n 's/^Total cycles: [1-9][0-9]*$/Total cycles: <count>/p' limit.out
+
+$BOBBIN --report-total-cycles-at 300 --report-total-cycles-at 400 \
+    --trap-success 400 < input >markers.out 2>&1
+echo "Markers exit: $?"
+awk '
+    /^Total cycles at \$[0-9A-F][0-9A-F][0-9A-F][0-9A-F]: [0-9][0-9]*$/ {
+        address = $4
+        sub(/:$/, "", address)
+        if (address == "$0300") first = $5
+        if (address == "$0400") second = $5
+    }
+    END {
+        if (first > 0 && second > first) {
+            print "Total cycles at $0300: <count>"
+            print "Total cycles at $0400: <greater-count>"
+        } else {
+            exit 1
+        }
+    }
+' markers.out

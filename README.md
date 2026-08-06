@@ -515,6 +515,17 @@ decimal integer. It includes all CPU cycles executed during the emulation run,
 including complete display frames. This option is intended for automated
 benchmarking and does not change Bobbin's exit status.
 
+##### --report-total-cycles-at *arg*
+
+Report the total number of emulated CPU cycles when execution reaches this
+location, without stopping execution.
+
+The *arg* must be a hexadecimal 16-bit value, optionally preceded by `$` or
+`0x`. The count is written to standard error as `Total cycles at $AAAA: N`
+before the instruction at that address executes. This option may be specified
+more than once to profile multiple locations. It does not change CPU state or
+Bobbin's exit status.
+
 ##### --max-runtime *arg*
 
 Execution will terminate if emulated runtime exceeds this time in seconds.
